@@ -30,9 +30,12 @@ Vous pouvez protéger l'ouverture de l'app par un code ou un dessin propres à A
 | **Sauvegarde dans un dossier** (facultative) | La même archive chiffrée | Le dossier que vous choisissez (carte SD, clé USB, Nextcloud, OneDrive…) | Vous, et le service que vous avez choisi (il ne voit qu'un fichier chiffré) |
 | **Jumelage avec l'autre parent** (facultatif) | Les souvenirs partageables, chiffrés de bout en bout | Directement d'un téléphone à l'autre, sur le même réseau local ; aucun serveur intermédiaire | Les deux téléphones jumelés |
 | **Import depuis Google Photos** (facultatif) | Rien de vos souvenirs. Aunely utilise le sélecteur officiel de Google : vous choisissez les photos, Aunely ne reçoit que celles-ci | Depuis votre compte Google vers votre téléphone | Vous ; Aunely n'accède qu'aux photos que vous sélectionnez |
+| **Achat Premium** (facultatif) | Aucune donnée de vos souvenirs. Le paiement se fait entièrement dans Google Play | Google Play | Google traite le paiement. Aunely ne reçoit que l'état de l'achat (produit, date, jeton d'achat), jamais vos coordonnées bancaires |
 | **Archive manuelle (ZIP)** (facultative) | Vos souvenirs **non chiffrés**, en formats ouverts | Là où vous l'enregistrez | Quiconque obtient ce fichier : gardez-le en lieu sûr |
 
 Les souvenirs marqués « Moi seul » ne sont jamais partagés lors du jumelage.
+
+**Achats.** L'abonnement Premium (mensuel ou annuel, avec essai gratuit) et l'offre Premium à vie sont vendus par Google Play, qui encaisse le paiement selon ses propres conditions et sa politique de confidentialité. Aunely ne voit ni votre carte ni votre moyen de paiement. L'état de votre achat est conservé chiffré sur le téléphone pour que Premium fonctionne hors ligne. Vous gérez ou résiliez l'abonnement dans Google Play → Paiements et abonnements. Si Premium s'arrête, rien n'est supprimé : vos souvenirs restent lisibles et exportables.
 
 Lorsque vous utilisez Google Drive ou Google Photos, vous vous connectez à votre compte Google : Google traite alors ces échanges selon sa propre politique de confidentialité. Aunely n'obtient de Google que l'autorisation d'écrire dans son dossier caché (Drive) ou de recevoir les photos que vous choisissez (Photos), et un identifiant de session.
 
@@ -41,6 +44,7 @@ Lorsque vous utilisez Google Drive ou Google Photos, vous vous connectez à votr
 - **Microphone** : uniquement pour enregistrer une voix quand vous appuyez sur le bouton d'enregistrement.
 - **Internet / état du réseau / Wi-Fi** : pour la sauvegarde Google Drive, l'import Google Photos et le jumelage entre téléphones.
 - **Biométrie** : pour le raccourci empreinte ou visage du verrou.
+- **Facturation Google Play** : pour acheter Premium et vérifier votre abonnement.
 
 Aunely ne demande ni vos contacts, ni votre position, ni votre agenda.
 
@@ -103,13 +107,16 @@ You can protect opening the app with a code or pattern specific to Aunely. Only 
 - **Folder backup (optional)**: the same encrypted archive, in the folder you choose (SD card, USB drive, Nextcloud, OneDrive…).
 - **Pairing with the other parent (optional)**: shareable memories, end-to-end encrypted, directly from one phone to the other on the same local network; no intermediate server.
 - **Google Photos import (optional)**: nothing from your memories is sent. Aunely uses Google's official picker: you choose the photos and Aunely only receives those.
+- **Premium purchase (optional)**: nothing from your memories is sent. Payment happens entirely in Google Play; Aunely only receives the purchase status (product, date, purchase token), never your payment details.
 - **Manual archive (ZIP) (optional)**: your memories **unencrypted**, in open formats, wherever you save it. Keep it safe.
 
 Memories marked "Only me" are never shared during pairing. When you use Google Drive or Google Photos you sign in to your Google account, and Google handles those exchanges under its own privacy policy.
 
+**Purchases.** The Premium subscription (monthly or yearly, with a free trial) and lifetime Premium are sold by Google Play, which processes payment under its own terms and privacy policy. Aunely never sees your card or payment method. Your purchase status is stored encrypted on the phone so Premium works offline. Manage or cancel your subscription in Google Play → Payments & subscriptions. If Premium ends, nothing is deleted: your memories stay readable and exportable.
+
 ## 4. Permissions
 
-**Microphone** (only to record a voice when you press record); **Internet / network and Wi-Fi state** (Google Drive backup, Google Photos import, pairing); **Biometrics** (fingerprint/face lock shortcut). Aunely does not ask for contacts, location or calendar.
+**Microphone** (only to record a voice when you press record); **Internet / network and Wi-Fi state** (Google Drive backup, Google Photos import, pairing); **Biometrics** (fingerprint/face lock shortcut); **Google Play billing** (to buy Premium and check your subscription). Aunely does not ask for contacts, location or calendar.
 
 ## 5. What Aunely does not do
 
