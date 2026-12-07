@@ -37,6 +37,15 @@ td:last-child{border-bottom:0}
 td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 td:first-child{background:#F3ECE4}
 }
+@media (max-width:640px){
+table,thead,tbody,tr,th,td{display:block}
+thead{position:absolute;left:-9999px}
+tr{border:1px solid #E6DDD3;border-radius:10px;margin:0 0 12px;background:#fff;overflow:hidden}
+td{border:0;border-bottom:1px solid #F0E8DF;padding:8px 12px}
+td:last-child{border-bottom:0}
+td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+td:first-child{background:#F3ECE4}
+}
 </style>
 </head>
 <body>
@@ -66,7 +75,7 @@ td:first-child{background:#F3ECE4}
 <li>La base de données est chiffrée (SQLCipher, AES-256). Chaque photo et chaque voix est chiffrée séparément.</li>
 <li>Les clés de chiffrement sont conservées dans la puce de sécurité d'Android (Keystore) et ne quittent pas le téléphone.</li>
 <li>L'application désactive la sauvegarde automatique d'Android (<code>allowBackup="false"</code>) : vos souvenirs ne partent pas dans les sauvegardes du système.</li>
-<li><strong>Deux exceptions temporaires.</strong> Une voix en cours d'enregistrement est <strong>en clair</strong> sur le téléphone le temps de l'enregistrement, avant d'être chiffrée. Le livre PDF que vous générez est conservé <strong>en clair</strong> dans le cache temporaire de l'application, et supprimé automatiquement au prochain démarrage s'il a plus d'une heure.</li>
+<li><strong>Deux exceptions temporaires.</strong> Une voix en cours d'enregistrement est <strong>en clair</strong> dans l'espace privé de l'application, depuis le début de l'enregistrement jusqu'à ce que vous enregistriez le souvenir (elle est alors chiffrée et le fichier en clair est effacé) ou que vous l'abandonniez. Si l'application est interrompue, le fichier restant est effacé au démarrage suivant lorsqu'il a plus d'une heure. Le livre PDF que vous générez est conservé <strong>en clair</strong> dans le cache temporaire de l'application. Il est effacé au démarrage suivant de l'application s'il a plus d'une heure (donc parfois plusieurs jours après), par « Effacer toutes mes données », ou plus tôt si Android vide ce cache.</li>
 </ul>
 <p><strong>Le verrou (code, dessin, empreinte).</strong> Vous pouvez protéger l'ouverture de l'application par un code ou un dessin propres à Aunely. Seule une empreinte cryptographique du code est conservée, calculée avec une clé qui ne sort pas du Keystore : le code n'est jamais envoyé, synchronisé ni sauvegardé. L'empreinte digitale (ou la reconnaissance faciale sécurisée si votre téléphone en propose une) est gérée par Android : Aunely n'y a pas accès, n'utilise pas la caméra pour cela et reçoit seulement « oui » ou « non ».</p>
 <h2>3. Ce qui quitte le téléphone — seulement sur votre décision</h2>
@@ -160,7 +169,7 @@ td:first-child{background:#F3ECE4}
 <li>The database is encrypted (SQLCipher, AES-256). Every photo and voice is encrypted separately.</li>
 <li>Encryption keys are held in Android's security chip (Keystore) and never leave the phone.</li>
 <li>The app turns off Android's automatic backup (<code>allowBackup="false"</code>): your memories do not go into system backups.</li>
-<li><strong>Two temporary exceptions.</strong> A voice being recorded is <strong>unencrypted</strong> on the phone while you record, before it is encrypted. The PDF book you generate is kept <strong>unencrypted</strong> in the app's temporary cache and is deleted automatically at the next app start if it is more than an hour old.</li>
+<li><strong>Two temporary exceptions.</strong> A voice being recorded is <strong>unencrypted</strong> in the app's private storage from the start of the recording until you save the memory (it is then encrypted and the unencrypted file is deleted) or discard it. If the app is interrupted, any leftover file is deleted at the next app start once it is more than an hour old. The PDF book you generate is kept <strong>unencrypted</strong> in the app's temporary cache. It is deleted at the next app start if it is more than an hour old (so sometimes several days later), by "Erase all my data", or earlier if Android clears that cache.</li>
 </ul>
 <p><strong>The lock (code, pattern, fingerprint).</strong> You can protect opening the app with a code or pattern specific to Aunely. Only a cryptographic fingerprint of the code is kept, computed with a key that never leaves the Keystore: the code is never sent, synced or backed up. Fingerprint (or secure face recognition, if your phone offers it) is handled by Android: Aunely has no access to it, does not use the camera for this and only receives a yes/no.</p>
 <h2>3. What leaves the phone — only if you decide so</h2>
