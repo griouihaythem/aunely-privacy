@@ -1,6 +1,6 @@
 # Politique de confidentialité d'Aunely
 
-*Dernière mise à jour : 8 décembre 2026*
+*Dernière mise à jour : 13 décembre 2026*
 
 ## 1. Qui nous sommes
 
@@ -31,7 +31,14 @@ Tout est enregistré **sur votre téléphone** :
 
 ## 3. Ce qui quitte le téléphone — seulement sur votre décision
 
-Rien ne quitte le téléphone sans une action de votre part. Voici toutes les sorties possibles :
+**Aucun de vos souvenirs ne quitte le téléphone sans une action de votre part** : configurer la sauvegarde chiffrée, déclencher un export, jumeler l'autre parent, importer depuis Google Photos ou acheter Premium. Une fois la sauvegarde chiffrée configurée, la sauvegarde automatique (Premium) est ensuite active par défaut et envoie des copies chiffrées sans que vous ayez à y penser ; vous la désactivez dans *Réglages › Sauvegarde et restauration*.
+
+**Deux échanges techniques ont lieu sans que vous lanciez une fonction.** Aucun ne contient de souvenir, de prénom ni d'information sur votre enfant, et Aunely n'envoie rien à l'éditeur :
+
+- **La vérification de Premium auprès de Google Play.** Aunely demande à Google Play l'état de vos achats : à chaque démarrage de l'application, au retour dans l'application si la dernière vérification date de plus de 6 heures, et en tâche de fond environ toutes les 12 heures lorsque le téléphone a du réseau, même si l'application n'est pas ouverte. Cela concerne aussi les personnes qui n'ont pas acheté Premium. L'échange passe par la bibliothèque de facturation de Google Play ; Aunely en garde seulement le résultat (état de l'achat : produit, date, jeton d'achat), chiffré sur le téléphone.
+- **L'annonce locale pour le jumelage.** Tant que l'application est ouverte et qu'un téléphone est jumelé, Aunely signale sa présence sur votre réseau Wi-Fi local, visible des appareils du même réseau. Elle contient le nom « Aunely- » suivi des 8 premiers caractères de l'identifiant du téléphone, cet identifiant complet (un code aléatoire propre à cette installation) et une étiquette de famille ; aucun prénom, aucun souvenir. Détails au paragraphe 7.
+
+Voici toutes les autres sorties possibles, qui ne partent que sur votre décision :
 
 | Fonction | Ce qui est envoyé | Vers où | Qui y a accès |
 |---|---|---|---|
@@ -58,7 +65,7 @@ Aunely n'utilise un service Google que si vous utilisez la fonction correspondan
 - **Google Drive** : pour la sauvegarde. Aunely demande uniquement l'autorisation d'écrire dans son dossier caché (`drive.appdata`) ; elle ne voit pas le reste de votre Drive.
 - **Google Photos (sélecteur officiel)** : pour importer des photos. Aunely demande uniquement l'autorisation de recevoir les photos que vous choisissez (`photospicker.mediaitems.readonly`). Pendant le choix, la page de Google s'ouvre dans un onglet intégré et une petite notification s'affiche.
 - **Google Play (facturation)** : pour acheter Premium et vérifier votre abonnement.
-- **Scanner de QR code (Google ML Kit)** : pour le jumelage de deux téléphones et pour le déverrouillage par un autre téléphone. Le scan est réalisé par un composant des services Google Play ; Aunely ne demande pas l'accès à la caméra et ne reçoit que le contenu du code scanné. L'application inclut la bibliothèque de Google qui sert à envoyer ces données techniques. Selon la documentation de Google, ce composant peut envoyer à Google des informations techniques de diagnostic et de statistiques d'usage : modèle de l'appareil, version d'Android, nom et version de l'application, identifiants d'installation qui n'identifient pas une personne, mesures de performance et codes d'erreur. Ces données sont chiffrées pendant leur envoi et Google indique ne pas les transmettre à des tiers. L'éditeur d'Aunely ne reçoit pas ces données, et la liste publiée par Google ne mentionne pas le contenu des codes scannés. Vous n'êtes concerné que si vous scannez un code, pour jumeler deux téléphones ou pour déverrouiller Aunely avec un autre téléphone.
+- **Scanner de QR code (Google ML Kit)** : pour le jumelage de deux téléphones et pour le déverrouillage par un autre téléphone. Le scan est réalisé par un composant des services Google Play ; Aunely ne demande pas l'accès à la caméra et ne reçoit que le contenu du code scanné. L'application inclut la bibliothèque de Google qui sert à envoyer ces données techniques. Selon la documentation de Google, ce composant peut envoyer à Google des informations techniques de diagnostic et de statistiques d'usage : modèle de l'appareil, version d'Android, nom et version de l'application, identifiants d'installation qui n'identifient pas une personne, mesures de performance et codes d'erreur. Ces données sont chiffrées pendant leur envoi et Google indique ne pas les transmettre à des tiers. L'éditeur d'Aunely ne reçoit pas ces données, et la liste publiée par Google ne mentionne pas le contenu des codes scannés. Il peut aussi télécharger son module depuis Google Play la première fois qu'il est utilisé : une connexion Internet est alors nécessaire. Vous n'êtes concerné que si vous scannez un code, pour jumeler deux téléphones ou pour déverrouiller Aunely avec un autre téléphone.
 
 Lorsque vous utilisez Google Drive ou Google Photos, vous vous connectez à votre compte Google. Aunely n'obtient de Google que l'autorisation décrite ci-dessus et un identifiant de session.
 
@@ -79,26 +86,41 @@ Aunely ne demande ni vos contacts, ni votre position, ni votre agenda, ni la cam
 ## 6. Ce qui n'est pas collecté
 
 - Pas de compte, pas d'identifiant publicitaire, pas de publicité.
-- Aucune statistique d'usage, aucun pistage, aucune bibliothèque d'analyse ni de rapport de plantage dans Aunely. La seule exception est la bibliothèque de Google fournie avec le scanner de QR code, décrite au paragraphe 4.
+- Aucune statistique d'usage, aucun pistage, aucune bibliothèque d'analyse ni de rapport de plantage dans Aunely : **l'éditeur ne reçoit aucune analyse**. La seule exception vient de Google et non de l'application : la bibliothèque de Google fournie avec le scanner de QR code, qui peut envoyer des données de diagnostic à Google (paragraphe 4).
 - Aucun serveur Aunely : nous ne recevons ni vos souvenirs, ni vos identifiants, ni votre adresse IP.
 - Pas de vente ni de partage de données avec des tiers.
 - Pas de traitement de vos photos par une intelligence artificielle.
 
 ## 7. L'identifiant de votre téléphone, visible sur le Wi-Fi local
 
-Pour que deux téléphones jumelés se retrouvent, Aunely annonce sa présence sur le **réseau Wi-Fi local** (service `_aunely._tcp`) sous le nom « Aunely- » suivi des 8 premiers caractères de l'identifiant du téléphone, avec cet identifiant complet et une étiquette de famille dérivée de la clé (sans pouvoir la retrouver). Cette annonce n'a lieu que **lorsque l'application est ouverte** et **qu'un téléphone est jumelé** (ou qu'un jumelage a été retiré dans les 90 derniers jours, pour pouvoir le lui dire). Les autres appareils du même réseau peuvent la voir. Aucun souvenir n'y figure : les échanges de données sont chiffrés (AES-256-GCM) après un échange de clés. Avant cet échange, quelques messages courts non chiffrés circulent (clés publiques, identifiants).
+Pour que deux téléphones jumelés se retrouvent, Aunely annonce sa présence sur le **réseau Wi-Fi local** (service `_aunely._tcp`) sous le nom « Aunely- » suivi des 8 premiers caractères de l'identifiant du téléphone, avec cet identifiant complet (un code aléatoire propre à l'installation, sans prénom ni nom) et une étiquette de famille dérivée de la clé (sans pouvoir la retrouver). Cette annonce n'a lieu que **lorsque l'application est ouverte** et **qu'un téléphone est jumelé** (ou qu'un jumelage a été retiré dans les 90 derniers jours, pour pouvoir le lui dire). Les autres appareils du même réseau peuvent la voir. Aucun souvenir n'y figure : les échanges de données sont chiffrés (AES-256-GCM) après un échange de clés. Avant cet échange, quelques messages courts non chiffrés circulent (clés publiques, identifiants).
 
-## 8. Ce que fait « Effacer toutes mes données »
+## 8. Supprimer mes données
 
-*Réglages › Zone sensible › Effacer toutes mes données* supprime **sur ce téléphone** : les enfants et les souvenirs, les photos et les voix, les clés de chiffrement, les réglages, le code d'accès, l'état Premium en cache et la liste des jumelages, puis relance l'application à neuf. Désinstaller l'application efface aussi ces données.
+<a id="suppression"></a>
 
-Cela **ne supprime pas** :
+**L'éditeur n'a aucune copie de vos données : il n'y a donc rien à supprimer de son côté.** Vos données sont sur votre téléphone, et dans les sauvegardes et fichiers que vous avez vous-même créés. Vous les supprimez à ces endroits.
 
-- vos sauvegardes sur Google Drive ou dans un dossier ;
-- la copie que l'autre parent a sur son téléphone ;
-- les fichiers que vous avez déjà exportés ou partagés (archive ZIP, PDF, pack sonore).
+**1. Sur ce téléphone.** Ouvrez *Réglages › Zone sensible › Effacer toutes mes données*, puis confirmez. Cela supprime **sur ce téléphone** : les enfants et les souvenirs, les photos et les voix, les clés de chiffrement, les réglages, le code d'accès, l'état Premium en cache et la liste des jumelages, puis relance l'application à neuf. **Désinstaller** l'application supprime aussi les données qu'elle garde sur ce téléphone, clés de chiffrement comprises.
+
+**2. Ce qui n'est PAS supprimé** par l'effacement ni par la désinstallation, et comment le supprimer vous-même :
+
+- **Vos sauvegardes sur Google Drive** : elles se trouvent dans le dossier masqué d'Aunely sur votre Drive. Pour les effacer, désinstallez Aunely depuis les paramètres de Google Drive, ou retirez son accès depuis les paramètres de votre compte Google (applications connectées), puis acceptez la suppression des données masquées de l'application, selon l'intitulé proposé par Google. Les menus peuvent changer ; en cas de doute, écrivez à [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
+- **Vos sauvegardes dans un dossier** (carte SD, clé USB, autre service) : supprimez les fichiers de sauvegarde d'Aunely (ils portent l'extension `.aunelybak`) dans le dossier que vous aviez choisi.
+- **La copie chez l'autre parent** (les souvenirs partagés, jamais ceux « Moi seul ») : elle est sur son téléphone. Il peut l'effacer avec la même fonction ; vous ne pouvez pas l'effacer à sa place.
+- **Les fichiers que vous avez exportés ou partagés** (archive ZIP, PDF, pack sonore), ainsi que les copies reçues par les applications ou les personnes à qui vous les avez envoyés : supprimez-les vous-même là où ils se trouvent.
 
 Après l'effacement, vos sauvegardes restent lisibles avec votre phrase secrète ou votre code de récupération.
+
+**3. Téléphone perdu, volé ou inaccessible.** Vous ne pouvez plus lancer l'effacement depuis ce téléphone. Depuis un autre appareil ou un ordinateur :
+
+- supprimez la sauvegarde Drive d'Aunely dans votre compte Google (voir ci-dessus) ;
+- retirez l'accès d'Aunely depuis les paramètres de votre compte Google (applications connectées) : Aunely ne pourra plus écrire dans votre Drive ;
+- si vous aviez jumelé l'autre parent, il peut retirer le téléphone perdu de ses téléphones jumelés.
+
+Sur le téléphone perdu, les souvenirs restent chiffrés (paragraphe 2) ; le verrou d'Aunely, s'il était activé, protège l'ouverture de l'application.
+
+**4. Une question ?** Écrivez à [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
 
 ## 9. Durée de conservation
 
@@ -128,7 +150,7 @@ Haythem Grioui — [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
 
 # Aunely privacy policy
 
-*Last updated: December 8, 2026*
+*Last updated: December 13, 2026*
 
 ## 1. Who we are
 
@@ -159,7 +181,14 @@ Everything is stored **on your phone**:
 
 ## 3. What leaves the phone — only if you decide so
 
-Nothing leaves the phone without an action from you. All possible outputs:
+**None of your memories leaves the phone without an action on your part**: setting up the encrypted backup, triggering an export, pairing the other parent, importing from Google Photos or buying Premium. Once the encrypted backup is set up, the automatic backup (Premium) is then on by default and sends encrypted copies without you having to think about it; you turn it off in *Settings › Backup and restore*.
+
+**Two technical exchanges happen without you starting a feature.** Neither contains a memory, a first name or any information about your child, and Aunely sends nothing to the publisher:
+
+- **The Premium check with Google Play.** Aunely asks Google Play for the status of your purchases: each time the app starts, when you come back to the app if the last check is more than 6 hours old, and in the background about every 12 hours when the phone has a network, even if the app is not open. This also applies to people who have not bought Premium. The exchange goes through Google Play's billing library; Aunely only keeps the result (purchase status: product, date, purchase token), encrypted on the phone.
+- **The local announcement for pairing.** While the app is open and a phone is paired, Aunely signals its presence on your local Wi-Fi network, visible to devices on the same network. It contains the name "Aunely-" followed by the first 8 characters of the phone's identifier, that full identifier (a random code specific to this installation) and a family tag; no first name, no memory. Details in section 7.
+
+Here are all the other possible outputs, which only happen on your decision:
 
 | Feature | What is sent | To where | Who can access it |
 |---|---|---|---|
@@ -186,7 +215,7 @@ Aunely only uses a Google service if you use the matching feature. These exchang
 - **Google Drive**: for backup. Aunely only asks for permission to write in its hidden folder (`drive.appdata`); it cannot see the rest of your Drive.
 - **Google Photos (official picker)**: to import photos. Aunely only asks for permission to receive the photos you choose (`photospicker.mediaitems.readonly`). While you choose, Google's page opens in an in-app tab and a small notification is shown.
 - **Google Play (billing)**: to buy Premium and check your subscription.
-- **QR code scanner (Google ML Kit)**: for pairing two phones and for unlocking with another phone. Scanning is done by a Google Play services component; Aunely does not request camera access and only receives the content of the scanned code. The app includes Google's library used to send this technical data. According to Google's documentation, this component may send Google technical diagnostic and usage-analytics information: device model, Android version, app name and version, installation identifiers that do not identify a person, performance metrics and error codes. This data is encrypted in transit and Google states it is not transferred to third parties. Aunely's publisher does not receive this data, and Google's published list does not mention the content of scanned codes. This only applies if you scan a code, to pair two phones or to unlock Aunely with another phone.
+- **QR code scanner (Google ML Kit)**: for pairing two phones and for unlocking with another phone. Scanning is done by a Google Play services component; Aunely does not request camera access and only receives the content of the scanned code. The app includes Google's library used to send this technical data. According to Google's documentation, this component may send Google technical diagnostic and usage-analytics information: device model, Android version, app name and version, installation identifiers that do not identify a person, performance metrics and error codes. This data is encrypted in transit and Google states it is not transferred to third parties. Aunely's publisher does not receive this data, and Google's published list does not mention the content of scanned codes. It may also download its module from Google Play the first time it is used, which then needs an Internet connection. This only applies if you scan a code, to pair two phones or to unlock Aunely with another phone.
 
 When you use Google Drive or Google Photos you sign in to your Google account. Aunely only gets from Google the permission described above and a session identifier.
 
@@ -207,26 +236,41 @@ Aunely does not ask for your contacts, location, calendar, camera or access to y
 ## 6. What is not collected
 
 - No account, no advertising ID, no ads.
-- No usage statistics, no tracking, no analytics library or crash reporter in Aunely. The only exception is Google's library shipped with the QR code scanner, described in section 4.
+- No usage statistics, no tracking, no analytics library or crash reporter in Aunely: **the publisher receives no analytics**. The only exception comes from Google and not from the app: Google's library shipped with the QR code scanner, which may send diagnostic data to Google (section 4).
 - No Aunely server: we receive neither your memories, nor your identifiers, nor your IP address.
 - No sale or sharing of data with third parties.
 - No AI processing of your photos.
 
 ## 7. Your phone's identifier, visible on the local Wi-Fi
 
-So that two paired phones can find each other, Aunely announces its presence on the **local Wi-Fi network** (service `_aunely._tcp`) under the name "Aunely-" followed by the first 8 characters of the phone's identifier, with the full identifier and a family tag derived from the key (from which the key cannot be recovered). This only happens **while the app is open** and **a phone is paired** (or a pairing was removed within the last 90 days, so it can be told). Other devices on the same network can see it. No memory appears in it: data exchanges are encrypted (AES-256-GCM) after a key exchange. Before that exchange, a few short unencrypted messages are sent (public keys, identifiers).
+So that two paired phones can find each other, Aunely announces its presence on the **local Wi-Fi network** (service `_aunely._tcp`) under the name "Aunely-" followed by the first 8 characters of the phone's identifier, with the full identifier (a random code specific to the installation, no first name or name) and a family tag derived from the key (from which the key cannot be recovered). This only happens **while the app is open** and **a phone is paired** (or a pairing was removed within the last 90 days, so it can be told). Other devices on the same network can see it. No memory appears in it: data exchanges are encrypted (AES-256-GCM) after a key exchange. Before that exchange, a few short unencrypted messages are sent (public keys, identifiers).
 
-## 8. What "Erase all my data" does
+## 8. Delete my data
 
-*Settings › Sensitive area › Erase all my data* deletes **on this phone**: children and memories, photos and voices, encryption keys, settings, the access code, the cached Premium status and the list of pairings, then restarts the app from scratch. Uninstalling the app also erases this data.
+<a id="deletion"></a>
 
-It **does not delete**:
+**The publisher has no copy of your data, so there is nothing to delete on its side.** Your data is on your phone, and in the backups and files you created yourself. You delete it in these places.
 
-- your backups on Google Drive or in a folder;
-- the copy the other parent has on their phone;
-- files you already exported or shared (ZIP archive, PDF, sound pack).
+**1. On this phone.** Open *Settings › Sensitive area › Erase all my data*, then confirm. This deletes **on this phone**: children and memories, photos and voices, encryption keys, settings, the access code, the cached Premium status and the list of pairings, then restarts the app from scratch. **Uninstalling** the app also deletes the data it keeps on this phone, encryption keys included.
+
+**2. What is NOT deleted** by erasing or by uninstalling, and how to delete it yourself:
+
+- **Your backups on Google Drive**: they are in Aunely's hidden folder on your Drive. To erase them, uninstall Aunely from Google Drive's settings, or remove its access from your Google account settings (connected apps), then accept deleting the app's hidden data, under the label Google offers. Menus may change; if in doubt, write to [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
+- **Your backups in a folder** (SD card, USB drive, another service): delete Aunely's backup files (they have the `.aunelybak` extension) in the folder you had chosen.
+- **The copy the other parent has** (the shared memories, never those marked "Only me"): it is on their phone. They can erase it with the same function; you cannot erase it for them.
+- **Files you exported or shared** (ZIP archive, PDF, sound pack), and the copies received by the apps or people you sent them to: delete them yourself where they are.
 
 After erasing, your backups remain readable with your passphrase or recovery code.
+
+**3. Phone lost, stolen or unreachable.** You can no longer run the erase from that phone. From another device or a computer:
+
+- delete Aunely's Drive backup in your Google account (see above);
+- remove Aunely's access from your Google account settings (connected apps): Aunely will no longer be able to write to your Drive;
+- if you had paired the other parent, they can remove the lost phone from their paired phones.
+
+On the lost phone, the memories stay encrypted (section 2); Aunely's lock, if it was on, protects opening the app.
+
+**4. A question?** Write to [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
 
 ## 9. Retention
 
