@@ -1,6 +1,6 @@
 # Politique de confidentialité d'Aunely
 
-*Dernière mise à jour : 26 décembre 2026*
+*Dernière mise à jour : [DATE À REMPLIR]*
 
 ## 1. Qui nous sommes
 
@@ -39,7 +39,7 @@ Tout est enregistré **sur votre téléphone** :
 **Deux échanges techniques ont lieu sans que vous lanciez une fonction.** Aucun ne contient de souvenir, de prénom ni d'information sur votre enfant, et Aunely n'envoie rien à l'éditeur :
 
 - **La vérification de Premium auprès de Google Play.** Aunely demande à Google Play l'état de vos achats : à chaque démarrage de l'application, au retour dans l'application si la dernière vérification date de plus de 6 heures, et en tâche de fond environ toutes les 12 heures lorsque le téléphone a du réseau, même si l'application n'est pas ouverte. Cela concerne aussi les personnes qui n'ont pas acheté Premium. L'échange passe par la bibliothèque de facturation de Google Play ; Aunely en garde seulement le résultat (état de l'achat : produit, date, jeton d'achat), chiffré sur le téléphone.
-- **L'annonce locale pour le jumelage.** Tant que l'application est ouverte et qu'un téléphone est jumelé, Aunely signale sa présence sur votre réseau Wi-Fi local, visible des appareils du même réseau. Elle contient le nom « Aunely- » suivi des 8 premiers caractères de l'identifiant du téléphone, cet identifiant complet (un code aléatoire propre à cette installation) et une étiquette de famille ; aucun prénom, aucun souvenir. Détails au paragraphe 7.
+- **L'annonce locale pour le jumelage.** Tant que l'application est ouverte et qu'un téléphone est jumelé, Aunely signale sa présence sur votre réseau Wi-Fi local, visible des appareils du même réseau. Ce qu'Aunely annonce ne contient ni prénom, ni souvenir, ni identifiant fixe : un nom tiré au hasard et un code qui change à chaque fois, que seul le téléphone de l'autre parent sait reconnaître. Le nom d'hôte attribué par Android (du type `Android_XXXX.local`) reste cependant visible sur le réseau local : il ne vient pas d'Aunely et peut rester le même. Détails au paragraphe 7.
 
 Voici toutes les autres sorties possibles, qui ne partent que sur votre décision :
 
@@ -97,9 +97,13 @@ Aunely ne demande ni vos contacts, ni votre position, ni votre agenda, ni la cam
 - Pas de vente ni de partage de données avec des tiers.
 - Pas de traitement de vos photos par une intelligence artificielle.
 
-## 7. L'identifiant de votre téléphone, visible sur le Wi-Fi local
+## 7. Ce qui est visible de votre téléphone sur le Wi-Fi local
 
-Pour que deux téléphones jumelés se retrouvent, Aunely annonce sa présence sur le **réseau Wi-Fi local** (service `_aunely._tcp`) sous le nom « Aunely- » suivi des 8 premiers caractères de l'identifiant du téléphone, avec cet identifiant complet (un code aléatoire propre à l'installation, sans prénom ni nom) et une étiquette de famille dérivée de la clé (sans pouvoir la retrouver). Cette annonce n'a lieu que **lorsque l'application est ouverte** et **qu'un téléphone est jumelé** (ou qu'un jumelage a été retiré dans les 90 derniers jours, pour pouvoir le lui dire). Les autres appareils du même réseau peuvent la voir. Aucun souvenir n'y figure : les échanges de données sont chiffrés (AES-256-GCM) après un échange de clés. Avant cet échange, quelques messages courts non chiffrés circulent (clés publiques, identifiants). Au jumelage, chaque téléphone transmet aussi son nom d'appareil à l'autre, par le canal chiffré.
+Pour que deux téléphones jumelés se retrouvent, Aunely annonce sa présence sur le **réseau Wi-Fi local** (service `_aunely._tcp`) sous un nom tiré au hasard, avec des codes calculés à partir de la clé de famille. Le nom et les codes qu'Aunely annonce changent à chaque nouvelle annonce : ils ne contiennent aucun identifiant fixe et ne permettent pas, à eux seuls, de reconnaître votre téléphone d'une fois sur l'autre. Seul le téléphone de l'autre parent sait les reconnaître (et, pendant 90 jours, un téléphone retiré, pour pouvoir le lui dire). Cette annonce n'a lieu que **lorsque l'application est ouverte** et **qu'un téléphone est jumelé** (ou qu'un jumelage a été retiré dans les 90 derniers jours).
+
+**Restent visibles des autres appareils du même réseau** : l'adresse IP du téléphone, le numéro de port, le type de service `_aunely._tcp` (qui indique qu'Aunely est utilisé), ainsi que l'heure et le volume des échanges. Reste aussi visible le **nom d'hôte attribué par Android** à votre téléphone (du type `Android_XXXX.local`) : il ne vient pas d'Aunely, qui ne le choisit pas, et il peut rester le même d'une fois sur l'autre. Aunely n'envoie en clair aucun identifiant de votre téléphone ni aucun souvenir : les identifiants et les données ne passent que dans le canal chiffré (AES-256-GCM). Avant qu'il soit établi, quelques messages courts non chiffrés circulent (aléas, codes et, au premier jumelage, clés publiques neuves à chaque connexion). Au jumelage, chaque téléphone transmet aussi son nom d'appareil à l'autre, par le canal chiffré.
+
+Si l'autre téléphone a encore une version d'Aunely antérieure à la 0.7.18, la copie attend sa mise à jour. Tant qu'il n'est pas à jour, c'est son ancienne annonce, avec un identifiant fixe, qui reste visible.
 
 ## 8. Supprimer mes données
 
@@ -113,7 +117,7 @@ Pour que deux téléphones jumelés se retrouvent, Aunely annonce sa présence s
 
 - **Vos sauvegardes sur Google Drive** : elles se trouvent dans le dossier masqué d'Aunely sur votre Drive. Pour les effacer, désinstallez Aunely depuis les paramètres de Google Drive, ou retirez son accès depuis les paramètres de votre compte Google (applications connectées), puis acceptez la suppression des données masquées de l'application, selon l'intitulé proposé par Google. Les menus peuvent changer ; en cas de doute, écrivez à [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
 - **Vos sauvegardes dans un dossier** (carte SD, clé USB, autre service) : supprimez les fichiers de sauvegarde d'Aunely (ils portent l'extension `.aunelybak`) ainsi que les fichiers `aunely-key*.json`, dans le dossier que vous aviez choisi.
-- **La copie chez l'autre parent** (les souvenirs partagés, jamais ceux « Moi seul ») : elle est sur son téléphone. Il peut l'effacer avec la même fonction ; vous ne pouvez pas l'effacer à sa place.
+- **La copie chez l'autre parent** (les souvenirs partagés, jamais ceux « Moi seul ») : elle est sur son téléphone. « Effacer toutes mes données » n'y touche pas ; il peut l'effacer avec la même fonction, vous ne pouvez pas l'effacer à sa place. Supprimer un souvenir partagé un par un efface en revanche aussi ses photos et sa voix de son téléphone, à la copie suivante (paragraphe 9, avec une exception pour « Moi seul ») : faites-le, et attendez la copie, avant d'effacer votre téléphone.
 - **Les fichiers que vous avez exportés ou partagés** (fichier ZIP, PDF, pack sonore), ainsi que les copies reçues par les applications ou les personnes à qui vous les avez envoyés : supprimez-les vous-même là où ils se trouvent.
 
 Après l'effacement, vos sauvegardes restent lisibles avec votre phrase secrète ou votre code de récupération ; elles contiennent aussi vos souvenirs « Moi seul », chiffrés.
@@ -130,7 +134,11 @@ Sur le téléphone perdu, les souvenirs restent chiffrés (paragraphe 2) ; le ve
 
 ## 9. Durée de conservation
 
-Vos données restent sur votre téléphone tant que vous ne les effacez pas. Supprimer un souvenir le retire de l'affichage et de ce téléphone pour ses photos et sa voix, mais **son titre et son texte restent** dans la base de l'application, sur l'autre téléphone jumelé, dans toute nouvelle archive ZIP (non chiffrée) et dans les sauvegardes. Seul « Effacer toutes mes données » (ci-dessus) efface tout sur ce téléphone ; il ne supprime ni l'autre téléphone, ni les archives, ni les sauvegardes déjà déposées : supprimez-les vous-même. Les sauvegardes restent là où vous les avez déposées jusqu'à ce que vous les supprimiez ; parmi les copies faites par cette installation depuis que vous avez activé la sauvegarde, la sauvegarde automatique ne garde que les 3 dernières et supprime les autres dans la destination (fichiers d'Aunely uniquement, nom `aunely-AAAAMMJJ-HHMMSS.aunelybak`, complété d'un suffixe après un jumelage ou le retrait d'un appareil ; les anciennes copies sont alors conservées). Les copies déjà présentes à l'activation, ou faites avant la version 0.7.17, ne sont jamais supprimées par l'application. Comme nous ne détenons aucun de vos souvenirs, nous n'avons rien à conserver ni à supprimer de notre côté. Google conserve ce qui relève de votre compte Google et de vos achats selon sa propre politique.
+Vos données restent sur votre téléphone tant que vous ne les effacez pas. Supprimer un souvenir le retire de l'affichage et efface ses photos et sa voix de ce téléphone. Si l'autre parent est jumelé et que le souvenir est partagé, elles sont aussi effacées de son téléphone quand la suppression y arrive, à la copie suivante. **La fiche du souvenir reste** dans la base de l'application, sur les deux téléphones (titre, texte, date, mesures et autres informations saisies), ainsi que dans toute nouvelle archive ZIP (non chiffrée) et dans les sauvegardes. Les archives et sauvegardes faites avant la suppression contiennent encore les photos et la voix.
+
+Un fichier qui sert encore à un autre souvenir ou à la photo d'un enfant est gardé. Si l'autre parent modifie ce souvenir après votre suppression, la version la plus récente l'emporte : le souvenir revient sur les deux téléphones. S'il l'a ouvert en modification au moment où la suppression arrive, les fichiers sont gardés ; s'il abandonne la modification, ils sont effacés à un démarrage suivant de l'application, au moins 24 heures après leur arrivée. Un souvenir « Moi seul » n'est jamais envoyé, et sa suppression non plus : s'il avait été copié avant de passer en « Moi seul », l'autre téléphone garde sa copie, photos et voix comprises.
+
+Seul « Effacer toutes mes données » (ci-dessus) efface tout sur ce téléphone ; il ne supprime ni l'autre téléphone, ni les archives, ni les sauvegardes déjà déposées : supprimez-les vous-même. Les sauvegardes restent là où vous les avez déposées jusqu'à ce que vous les supprimiez ; parmi les copies faites par cette installation depuis que vous avez activé la sauvegarde, la sauvegarde automatique ne garde que les 3 dernières et supprime les autres dans la destination (fichiers d'Aunely uniquement, nom `aunely-AAAAMMJJ-HHMMSS.aunelybak`, complété d'un suffixe après un jumelage ou le retrait d'un appareil ; les anciennes copies sont alors conservées). Les copies déjà présentes à l'activation, ou faites avant la version 0.7.17, ne sont jamais supprimées par l'application. Comme nous ne détenons aucun de vos souvenirs, nous n'avons rien à conserver ni à supprimer de notre côté. Google conserve ce qui relève de votre compte Google et de vos achats selon sa propre politique.
 
 ## 10. Vos droits
 
@@ -156,7 +164,7 @@ Haythem Grioui — [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
 
 # Aunely privacy policy
 
-*Last updated: December 26, 2026*
+*Last updated: [DATE TO FILL IN]*
 
 ## 1. Who we are
 
@@ -195,7 +203,7 @@ Everything is stored **on your phone**:
 **Two technical exchanges happen without you starting a feature.** Neither contains a memory, a first name or any information about your child, and Aunely sends nothing to the publisher:
 
 - **The Premium check with Google Play.** Aunely asks Google Play for the status of your purchases: each time the app starts, when you come back to the app if the last check is more than 6 hours old, and in the background about every 12 hours when the phone has a network, even if the app is not open. This also applies to people who have not bought Premium. The exchange goes through Google Play's billing library; Aunely only keeps the result (purchase status: product, date, purchase token), encrypted on the phone.
-- **The local announcement for pairing.** While the app is open and a phone is paired, Aunely signals its presence on your local Wi-Fi network, visible to devices on the same network. It contains the name "Aunely-" followed by the first 8 characters of the phone's identifier, that full identifier (a random code specific to this installation) and a family tag; no first name, no memory. Details in section 7.
+- **The local announcement for pairing.** While the app is open and a phone is paired, Aunely signals its presence on your local Wi-Fi network, visible to devices on the same network. What Aunely announces contains no first name, no memory and no fixed identifier: a random name and a code that changes every time, which only the other parent's phone can recognise. However, the host name assigned by Android (like `Android_XXXX.local`) remains visible on the local network: it does not come from Aunely and may stay the same. Details in section 7.
 
 Here are all the other possible outputs, which only happen on your decision:
 
@@ -253,9 +261,13 @@ Aunely does not ask for your contacts, location, calendar, camera or access to y
 - No sale or sharing of data with third parties.
 - No AI processing of your photos.
 
-## 7. Your phone's identifier, visible on the local Wi-Fi
+## 7. What can be seen of your phone on the local Wi-Fi
 
-So that two paired phones can find each other, Aunely announces its presence on the **local Wi-Fi network** (service `_aunely._tcp`) under the name "Aunely-" followed by the first 8 characters of the phone's identifier, with the full identifier (a random code specific to the installation, no first name or name) and a family tag derived from the key (from which the key cannot be recovered). This only happens **while the app is open** and **a phone is paired** (or a pairing was removed within the last 90 days, so it can be told). Other devices on the same network can see it. No memory appears in it: data exchanges are encrypted (AES-256-GCM) after a key exchange. Before that exchange, a few short unencrypted messages are sent (public keys, identifiers). When pairing, each phone also sends its device name to the other, over the encrypted channel.
+So that two paired phones can find each other, Aunely announces its presence on the **local Wi-Fi network** (service `_aunely._tcp`) under a random name, with codes computed from the family key. The name and codes that Aunely announces change with every new announcement: they contain no fixed identifier and do not, on their own, let anyone recognise your phone from one time to the next. Only the other parent's phone can recognise them (and, for 90 days, a removed phone, so it can be told). This only happens **while the app is open** and **a phone is paired** (or a pairing was removed within the last 90 days).
+
+**Other devices on the same network can still see** the phone's IP address, the port number, the `_aunely._tcp` service type (which shows that Aunely is in use), and the time and volume of exchanges. The **host name that Android assigns** to your phone (like `Android_XXXX.local`) is also visible: it does not come from Aunely, which does not choose it, and it may stay the same from one time to the next. Aunely sends no identifier of your phone and no memory in the clear: identifiers and data only travel in the encrypted channel (AES-256-GCM). Before it is set up, a few short unencrypted messages are sent (random values, codes and, at first pairing, public keys that are new for every connection). When pairing, each phone also sends its device name to the other, over the encrypted channel.
+
+If the other phone still runs a version of Aunely older than 0.7.18, copying waits until it is updated. Until then, its old announcement, with a fixed identifier, remains visible.
 
 ## 8. Delete my data
 
@@ -269,7 +281,7 @@ So that two paired phones can find each other, Aunely announces its presence on 
 
 - **Your backups on Google Drive**: they are in Aunely's hidden folder on your Drive. To erase them, uninstall Aunely from Google Drive's settings, or remove its access from your Google account settings (connected apps), then accept deleting the app's hidden data, under the label Google offers. Menus may change; if in doubt, write to [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
 - **Your backups in a folder** (SD card, USB drive, another service): delete Aunely's backup files (they have the `.aunelybak` extension) and the `aunely-key*.json` files, in the folder you had chosen.
-- **The copy the other parent has** (the shared memories, never those marked "Only me"): it is on their phone. They can erase it with the same function; you cannot erase it for them.
+- **The copy the other parent has** (the shared memories, never those marked "Only me"): it is on their phone. "Erase all my data" does not touch it; they can erase it with the same function, you cannot erase it for them. Deleting a shared memory one by one, however, also erases its photos and voice from their phone, at the next copy (section 9, with an exception for "Only me"): do that, and wait for the copy, before erasing your phone.
 - **Files you exported or shared** (ZIP file, PDF, sound pack), and the copies received by the apps or people you sent them to: delete them yourself where they are.
 
 After erasing, your backups remain readable with your passphrase or recovery code; they also contain your "Only me" memories, encrypted.
@@ -286,7 +298,11 @@ On the lost phone, the memories stay encrypted (section 2); Aunely's lock, if it
 
 ## 9. Retention
 
-Your data stays on your phone until you erase it. Deleting a memory removes it from view, and its photos and voice from this phone, but **its title and text stay** in the app's database, on the other paired phone, in every new ZIP archive (unencrypted) and in backups. Only "Erase all my data" (above) erases everything on this phone; it does not delete the other phone, nor archives or backups already placed: delete those yourself. Backups stay where you placed them until you delete them; among the copies made by this installation since you turned backup on, the automatic backup keeps only the last 3 and deletes the others in the destination (Aunely files only, named `aunely-YYYYMMDD-HHMMSS.aunelybak`, with an added suffix after pairing or removing a device; the older copies are then kept). Copies that were already there when you turned it on, or made before version 0.7.17, are never deleted by the app. Since we hold none of your memories, we have nothing to keep or delete on our side. Google keeps what relates to your Google account and purchases under its own policy.
+Your data stays on your phone until you erase it. Deleting a memory removes it from view and erases its photos and voice from this phone. If the other parent is paired and the memory is shared, they are also erased from their phone when the deletion reaches it, at the next copy. **The memory's record stays** in the app's database on both phones (title, text, date, measurements and other information entered), as well as in every new ZIP archive (unencrypted) and in backups. Archives and backups made before the deletion still contain the photos and voice.
+
+A file still used by another memory or by a child's photo is kept. If the other parent edits this memory after your deletion, the most recent version wins: the memory comes back on both phones. If they have it open for editing when the deletion arrives, the files are kept; if they discard the edit, the files are erased at a later app start, at least 24 hours after they arrived. An "Only me" memory is never sent, and neither is its deletion: if it was copied before you set it to "Only me", the other phone keeps its copy, photos and voice included.
+
+Only "Erase all my data" (above) erases everything on this phone; it does not delete the other phone, nor archives or backups already placed: delete those yourself. Backups stay where you placed them until you delete them; among the copies made by this installation since you turned backup on, the automatic backup keeps only the last 3 and deletes the others in the destination (Aunely files only, named `aunely-YYYYMMDD-HHMMSS.aunelybak`, with an added suffix after pairing or removing a device; the older copies are then kept). Copies that were already there when you turned it on, or made before version 0.7.17, are never deleted by the app. Since we hold none of your memories, we have nothing to keep or delete on our side. Google keeps what relates to your Google account and purchases under its own policy.
 
 ## 10. Your rights
 
