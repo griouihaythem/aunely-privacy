@@ -1,6 +1,6 @@
 # Politique de confidentialité d'Aunely
 
-*Dernière mise à jour : [DATE À REMPLIR]*
+*Dernière mise à jour : 27 décembre 2026*
 
 ## 1. Qui nous sommes
 
@@ -73,6 +73,8 @@ Aunely n'utilise un service Google que si vous utilisez la fonction correspondan
 - **Scanner de QR code des services Google Play (ML Kit)** : pour le jumelage de deux téléphones et pour le déverrouillage par un autre téléphone (par QR code). Le scan est réalisé par un composant des services Google Play : c'est lui qui utilise la caméra ; Aunely ne demande pas l'accès à la caméra et ne reçoit que le contenu du code scanné. L'analyse de l'image se fait sur le téléphone. L'application inclut la bibliothèque de Google qui sert à envoyer ces données techniques. Ce composant appartient à Google, pas à Aunely : selon la documentation de Google, il peut envoyer à Google des informations techniques de diagnostic et de statistiques d'usage : modèle de l'appareil, version d'Android, nom et version de l'application, identifiants d'installation qui n'identifient pas une personne, type d'événement, mesures de performance et codes d'erreur. Ces données sont chiffrées pendant leur envoi et Google indique ne pas les transmettre à des tiers. L'éditeur d'Aunely ne reçoit pas ces données, et la liste publiée par Google ne mentionne pas le contenu des codes scannés. Il peut aussi télécharger son module depuis Google Play la première fois qu'il est utilisé : une connexion Internet est alors nécessaire. Ces envois sont faits par Google, sous sa propre politique. Vous n'êtes concerné que si vous scannez un code, pour jumeler deux téléphones ou pour déverrouiller Aunely avec un autre téléphone.
 
 Lorsque vous utilisez Google Drive ou Google Photos, vous vous connectez à votre compte Google. Aunely n'obtient de Google que l'autorisation décrite ci-dessus et un identifiant de session.
+
+**Usage limité des données reçues de Google.** L'utilisation par Aunely des informations reçues des API Google, et leur transfert vers toute autre application, respectent la [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), y compris ses exigences d'usage limité (*Limited Use*), ainsi que la [politique des API Google Photos](https://developers.google.com/photos/support/api-policy). Ces données servent uniquement à la fonction que vous avez demandée. Elles ne sont ni vendues, ni utilisées pour de la publicité ou pour entraîner une intelligence artificielle, et l'éditeur n'y a pas accès.
 
 ## 5. Les autorisations demandées, et pourquoi
 
@@ -164,7 +166,7 @@ Haythem Grioui — [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
 
 # Aunely privacy policy
 
-*Last updated: [DATE TO FILL IN]*
+*Last updated: December 27, 2026*
 
 ## 1. Who we are
 
@@ -237,6 +239,8 @@ Aunely only uses a Google service if you use the matching feature. These exchang
 - **QR code scanner from Google Play services (ML Kit)**: for pairing two phones and for unlocking with another phone (by QR code). Scanning is done by a Google Play services component, which is what uses the camera; Aunely does not request camera access and only receives the content of the scanned code. Image analysis happens on the phone. The app includes Google's library used to send this technical data. This component belongs to Google, not to Aunely: according to Google's documentation, it may send Google technical diagnostic and usage-analytics information: device model, Android version, app name and version, installation identifiers that do not identify a person, event type, performance metrics and error codes. This data is encrypted in transit and Google states it is not transferred to third parties. Aunely's publisher does not receive this data, and Google's published list does not mention the content of scanned codes. It may also download its module from Google Play the first time it is used, which then needs an Internet connection. These transfers are made by Google, under its own policy. This only applies if you scan a code, to pair two phones or to unlock Aunely with another phone.
 
 When you use Google Drive or Google Photos you sign in to your Google account. Aunely only gets from Google the permission described above and a session identifier.
+
+**Limited use of data received from Google.** Aunely's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements, and to the [Google Photos APIs policy](https://developers.google.com/photos/support/api-policy). This data is only used for the feature you asked for. It is not sold, not used for advertising or to train artificial intelligence, and the publisher has no access to it.
 
 ## 5. Permissions requested, and why
 
