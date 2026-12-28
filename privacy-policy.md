@@ -1,6 +1,6 @@
 # Politique de confidentialité d'Aunely
 
-*Dernière mise à jour : 27 décembre 2026*
+*Dernière mise à jour : 28 décembre 2026*
 
 ## 1. Qui nous sommes
 
@@ -62,6 +62,8 @@ Le fichier ZIP contient les souvenirs de tous les enfants, y compris ceux marqu�
 **Achats.** L'abonnement Premium (mensuel ou annuel, avec essai gratuit) et l'offre Premium à vie sont vendus par Google Play, qui encaisse le paiement selon ses propres conditions. Aunely ne voit ni votre carte ni votre moyen de paiement. L'état de votre achat est gardé chiffré sur le téléphone pour que Premium fonctionne hors ligne. Vous gérez ou résiliez l'abonnement dans Google Play → Paiements et abonnements. Si Premium s'arrête, rien n'est supprimé : vos souvenirs restent lisibles et exportables. La sauvegarde automatique ne fait alors plus de nouvelle copie ; les copies déjà déposées restent restaurables.
 
 **Ce que Google Play nous transmet.** Google Play met à la disposition de l'éditeur des informations de **vente** (numéro de commande, date, montant, pays et, dans certains cas, ville ou code postal) et, pour les utilisateurs qui l'ont accepté dans les réglages d'Android, des **rapports de plantage** (modèle de l'appareil, version d'Android, trace technique de l'erreur). Ces informations viennent de Google, jamais de l'application : Aunely n'envoie rien à l'éditeur.
+
+**Donner mon avis.** Si vous utilisez « Donner mon avis », un e-mail est préparé dans votre application de messagerie, à l'adresse aunely.app@gmail.com. Il contient trois questions, les versions d'Aunely et d'Android et le modèle du téléphone. Rien n'est envoyé tant que vous ne l'envoyez pas vous-même ; si vous l'envoyez, l'éditeur reçoit votre adresse e-mail et ce que contient le message.
 
 ## 4. Les services Google utilisés
 
@@ -166,7 +168,7 @@ Haythem Grioui — [aunely.app@gmail.com](mailto:aunely.app@gmail.com).
 
 # Aunely privacy policy
 
-*Last updated: December 27, 2026*
+*Last updated: December 28, 2026*
 
 ## 1. Who we are
 
@@ -228,6 +230,8 @@ The ZIP file contains the memories of all children, including those marked "Only
 **Purchases.** The Premium subscription (monthly or yearly, with a free trial) and lifetime Premium are sold by Google Play, which processes payment under its own terms. Aunely never sees your card or payment method. Your purchase status is stored encrypted on the phone so Premium works offline. Manage or cancel your subscription in Google Play → Payments & subscriptions. If Premium ends, nothing is deleted: your memories stay readable and exportable. The automatic backup then stops making new copies; the copies already placed remain restorable.
 
 **What Google Play sends us.** Google Play makes available to the publisher **sales** information (order number, date, amount, country and, in some cases, city or postal code) and, for users who accepted it in Android settings, **crash reports** (device model, Android version, technical error trace). This information comes from Google, never from the app: Aunely sends nothing to the publisher.
+
+**Give feedback.** If you use "Give feedback", an email is prepared in your mail app, addressed to aunely.app@gmail.com. It contains three questions, the Aunely and Android versions and the phone model. Nothing is sent until you send it yourself; if you do, the publisher receives your email address and what the message contains.
 
 ## 4. The Google services used
 
